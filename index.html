@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lakshay Aggarwal — Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Lakshay Aggarwal, 1st year B.Tech student at Newton School of Technology, RU. Problem solving, leadership, public speaking, theatre, and MedVault."
+  />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       1. THEME & DESIGN TOKENS (:root)
+       Edit these variables to customize colours, typography, and spacing.
+       ========================================================================== */
+    :root {
+      /* Palette */
+      --bg: #0E1318;
+      --panel: #151C23;
+      --line: #26303A;
+      --text: #E4E9EF;
+      --muted: #8E99A7;
+      --accent: #72C2B6;
+      --accent-ink: #0E1318;
+
+      /* Typography */
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Layout & Radii */
+      --max-width: 1040px;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 10px;
+
+      /* Spacing */
+      --space-section: 5.5rem;
+      --space-gutter: 1.25rem;
+
+      /* Transitions */
+      --ease: 160ms ease;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 4.5rem;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, p, ul {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Accessible keyboard focus outline */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin-inline: auto;
+      padding-inline: var(--space-gutter);
+    }
+
+    /* ==========================================================================
+       3. SHARED SECTION HEADINGS & BUTTONS
+       ========================================================================== */
+    .section {
+      padding-block: var(--space-section);
+    }
+
+    .section--panel {
+      background-color: var(--panel);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-heading {
+      font-size: clamp(1.65rem, 3vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .section-heading::after {
+      content: "";
+      display: block;
+      width: 44px;
+      height: 2px;
+      background-color: var(--accent);
+      margin-top: 0.75rem;
+    }
+
+    .section-heading-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .pill-tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--accent);
+      background-color: rgba(114, 194, 182, 0.1);
+      border: 1px solid rgba(114, 194, 182, 0.35);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.72rem 1.3rem;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent);
+      cursor: pointer;
+      transition: border-color var(--ease), background-color var(--ease), color var(--ease);
+    }
+
+    .btn--primary {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn--primary:hover {
+      background-color: #84cec3;
+      border-color: #84cec3;
+    }
+
+    .btn--outline {
+      background-color: transparent;
+      color: var(--accent);
+    }
+
+    .btn--outline:hover {
+      background-color: rgba(114, 194, 182, 0.08);
+    }
+
+    /* ==========================================================================
+       4. STICKY TOP NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(14, 19, 24, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      min-height: 3.75rem;
+      padding-block: 0.65rem;
+    }
+
+    .nav-logo {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem 1.25rem;
+      list-style: none;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding-block: 0.25rem;
+      transition: color var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* ==========================================================================
+       5. HERO SECTION
+       ========================================================================== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding-block: clamp(3.75rem, 8vw, 6.25rem);
+      border-bottom: 1px solid var(--line);
+      /* Faint 48px grid */
+      background-image:
+        linear-gradient(to right, var(--line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      background-position: center top;
+    }
+
+    /* Radial fade overlay so the grid is subtle and fades into --bg */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 80% 70% at 50% 45%,
+        rgba(14, 19, 24, 0.45) 0%,
+        rgba(14, 19, 24, 0.92) 70%,
+        var(--bg) 100%
+      );
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.75rem;
+      align-items: center;
+    }
+
+    @media (min-width: 840px) {
+      .hero-grid {
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 3rem;
+      }
+    }
+
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-title {
+      font-size: clamp(2.75rem, 7vw, 4.35rem);
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-title span {
+      display: block;
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      color: var(--muted);
+      max-width: 34rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Terminal Window */
+    .terminal {
+      background-color: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--line);
+      background-color: rgba(14, 19, 24, 0.45);
+    }
+
+    .terminal-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .terminal-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #36424E;
+    }
+
+    .terminal-title {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .terminal-body {
+      padding: 1.25rem 1.25rem 1.4rem;
+      font-family: var(--font-mono);
+      font-size: clamp(0.76rem, 2.2vw, 0.875rem);
+      line-height: 1.7;
+      overflow-x: auto;
+    }
+
+    .term-line {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      animation: typing var(--dur, 0.5s) steps(var(--steps, 16), end) var(--delay, 0s) forwards;
+    }
+
+    .term-line--instant-gap {
+      height: 0.45rem;
+    }
+
+    .term-prompt {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .term-cmd {
+      color: var(--text);
+    }
+
+    .term-out {
+      color: var(--muted);
+    }
+
+    .term-cursor-line {
+      display: flex;
+      align-items: center;
+      gap: 0.5ch;
+      opacity: 0;
+      animation: appear 0.01s linear 5.4s forwards;
+    }
+
+    .term-cursor {
+      display: inline-block;
+      width: 0.55em;
+      height: 1.1em;
+      background-color: var(--accent);
+      vertical-align: text-bottom;
+      animation: blink 1s step-end 5.4s infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: var(--chars); }
+    }
+
+    @keyframes appear {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* ==========================================================================
+       6. ABOUT SECTION
+       ========================================================================== */
+    .about-copy {
+      margin-top: 2rem;
+      max-width: 46rem;
+      display: grid;
+      gap: 1.1rem;
+      color: var(--text);
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+
+    .info-grid {
+      margin-top: 2.25rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .info-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .info-card {
+      background-color: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+      transition: border-color var(--ease);
+    }
+
+    .info-card:hover {
+      border-color: var(--accent);
+    }
+
+    .info-card-label {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.35rem;
+    }
+
+    .info-card-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* ==========================================================================
+       7. SKILLS SECTION (INLINE SVG MAP)
+       ========================================================================== */
+    .skills-intro {
+      margin-top: 1.35rem;
+      color: var(--muted);
+      max-width: 38rem;
+    }
+
+    .skill-map-wrap {
+      margin-top: 2.25rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .skill-map {
+      width: 100%;
+      max-width: 620px;
+      height: auto;
+      display: block;
+    }
+
+    .skill-connector {
+      stroke: var(--line);
+      stroke-width: 1.5;
+    }
+
+    .skill-dashed {
+      stroke: var(--accent);
+      stroke-width: 1.35;
+      stroke-dasharray: 5 5;
+      fill: none;
+      opacity: 0.75;
+      animation: dash-flow 14s linear infinite;
+    }
+
+    @keyframes dash-flow {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -100; }
+    }
+
+    .skill-node-rect {
+      fill: var(--bg);
+      stroke: var(--line);
+      stroke-width: 1.25;
+      transition: stroke var(--ease);
+    }
+
+    .skill-node:hover .skill-node-rect {
+      stroke: var(--accent);
+    }
+
+    .skill-node-text {
+      fill: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .skill-center-circle {
+      fill: var(--accent);
+    }
+
+    .skill-center-text {
+      fill: var(--accent-ink);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .skill-caption {
+      fill: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.03em;
+    }
+
+    /* ==========================================================================
+       8. PROJECT SECTION (MEDVAULT)
+       ========================================================================== */
+    .project-tagline {
+      margin-top: 2rem;
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .project-story {
+      margin-top: 1.35rem;
+      max-width: 44rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .project-story p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .project-story .project-question {
+      color: var(--text);
+      font-size: 1.15rem;
+      font-weight: 500;
+    }
+
+    /* Before / After Comparison */
+    .medvault-compare {
+      margin-top: 2.25rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+      align-items: center;
+    }
+
+    @media (min-width: 760px) {
+      .medvault-compare {
+        grid-template-columns: 1fr auto 1fr;
+        gap: 1.25rem;
+      }
+    }
+
+    .compare-panel {
+      background-color: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      height: 100%;
+    }
+
+    .compare-title {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 1.1rem;
+    }
+
+    .compare-panel--after .compare-title {
+      color: var(--accent);
+    }
+
+    /* Left: Scattered chips */
+    .scattered-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem 0.75rem;
+      padding-block: 0.75rem;
+      align-items: center;
+    }
+
+    .chip-messy {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+      background-color: var(--bg);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.75rem;
+      display: inline-block;
+    }
+
+    .chip-messy:nth-child(1) { transform: rotate(-3.5deg) translateY(2px); }
+    .chip-messy:nth-child(2) { transform: rotate(2.5deg) translateY(-4px); }
+    .chip-messy:nth-child(3) { transform: rotate(4deg) translate(6px, 3px); }
+    .chip-messy:nth-child(4) { transform: rotate(-2deg) translate(2px, -2px); }
+
+    /* Arrow between panels */
+    .compare-arrow {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      user-select: none;
+    }
+
+    .compare-arrow span {
+      display: inline-block;
+      transform: rotate(90deg);
+    }
+
+    @media (min-width: 760px) {
+      .compare-arrow span {
+        transform: rotate(0deg);
+      }
+    }
+
+    /* Right: Neat Medical ID card */
+    .medical-id-card {
+      background-color: var(--bg);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.2rem;
+    }
+
+    .medical-id-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.8rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .medical-id-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .medical-id-code {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .medical-id-list {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .medical-id-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .medical-id-list li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .project-cta {
+      margin-top: 2rem;
+    }
+
+    /* ==========================================================================
+       9. HOBBIES SECTION
+       ========================================================================== */
+    .hobbies-grid {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 520px) {
+      .hobbies-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 860px) {
+      .hobbies-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .hobby-card {
+      background-color: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      transition: border-color var(--ease);
+    }
+
+    .hobby-card:hover {
+      border-color: var(--accent);
+    }
+
+    .hobby-emoji {
+      font-size: 1.35rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .hobby-label {
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* ==========================================================================
+       10. CONTACT & FOOTER
+       ========================================================================== */
+    .contact-lead {
+      margin-top: 1.65rem;
+      margin-bottom: 1.75rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 36rem;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding-block: 2rem;
+      text-align: center;
+    }
+
+    .footer-text {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       11. REDUCED MOTION SUPPORT
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .term-line {
+        width: auto;
+        animation: none;
+      }
+
+      .term-cursor-line {
+        opacity: 1;
+        animation: none;
+      }
+
+      .term-cursor {
+        animation: none;
+      }
+
+      .skill-dashed {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. STICKY TOP NAVIGATION
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="nav-logo">&lt;lakshay /&gt;</a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#project">Project</a></li>
+          <li><a href="#hobbies">Hobbies</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ======================================================================
+         2. HERO SECTION
+         ====================================================================== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-kicker">B.Tech student, Newton School of Technology, RU</p>
+          <h1 id="hero-heading" class="hero-title">
+            <span>Lakshay</span>
+            <span>Aggarwal</span>
+          </h1>
+          <p class="hero-lead">
+            I like solving problems, leading teams and explaining ideas on stage.
+            Right now I'm learning to build technology that makes everyday life simpler.
+          </p>
+          <div class="btn-group">
+            <a href="#project" class="btn btn--primary">View project</a>
+            <a href="#contact" class="btn btn--outline">Contact me</a>
+          </div>
+        </div>
+
+        <!-- Terminal Window -->
+        <div class="terminal" role="region" aria-label="Terminal introduction">
+          <div class="terminal-bar" aria-hidden="true">
+            <div class="terminal-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span class="terminal-title">lakshay@nst:~</span>
+          </div>
+          <div class="terminal-body">
+            <span class="term-line" style="--chars: 8ch; --steps: 8; --dur: 0.4s; --delay: 0.2s;">
+              <span class="term-prompt">$</span> <span class="term-cmd">whoami</span>
+            </span>
+            <span class="term-line term-out" style="--chars: 16ch; --steps: 16; --dur: 0.45s; --delay: 0.7s;">
+              lakshay_aggarwal
+            </span>
+
+            <span class="term-line--instant-gap" aria-hidden="true"></span>
+
+            <span class="term-line" style="--chars: 15ch; --steps: 15; --dur: 0.55s; --delay: 1.3s;">
+              <span class="term-prompt">$</span> <span class="term-cmd">cat study.txt</span>
+            </span>
+            <span class="term-line term-out" style="--chars: 16ch; --steps: 16; --dur: 0.45s; --delay: 1.95s;">
+              B.Tech, 1st year
+            </span>
+            <span class="term-line term-out" style="--chars: 31ch; --steps: 31; --dur: 0.7s; --delay: 2.45s;">
+              Newton School of Technology, RU
+            </span>
+
+            <span class="term-line--instant-gap" aria-hidden="true"></span>
+
+            <span class="term-line" style="--chars: 12ch; --steps: 12; --dur: 0.45s; --delay: 3.3s;">
+              <span class="term-prompt">$</span> <span class="term-cmd">ls skills/</span>
+            </span>
+            <span class="term-line term-out" style="--chars: 31ch; --steps: 31; --dur: 0.65s; --delay: 3.85s;">
+              problem_solving public_speaking
+            </span>
+            <span class="term-line term-out" style="--chars: 18ch; --steps: 18; --dur: 0.45s; --delay: 4.6s;">
+              theatre leadership
+            </span>
+
+            <span class="term-line--instant-gap" aria-hidden="true"></span>
+
+            <span class="term-cursor-line">
+              <span class="term-prompt">$</span>
+              <span class="term-cursor" aria-hidden="true"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. ABOUT SECTION
+         ====================================================================== -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="container">
+        <h2 id="about-heading" class="section-heading">About me</h2>
+
+        <div class="about-copy">
+          <p>
+            I'm a first-year B.Tech student at Newton School of Technology, RU who enjoys
+            exploring new things, whether a new idea, a new city, or a new cuisine.
+          </p>
+          <p>
+            Theatre and public speaking taught me to communicate clearly and stay calm in
+            front of people, and now I combine those habits with technology to build
+            useful projects.
+          </p>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <p class="info-card-label">Studying</p>
+            <p class="info-card-value">B.Tech, 1st year</p>
+          </div>
+          <div class="info-card">
+            <p class="info-card-label">College</p>
+            <p class="info-card-value">Newton School of Technology, RU</p>
+          </div>
+          <div class="info-card">
+            <p class="info-card-label">Built so far</p>
+            <p class="info-card-value">MedVault</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. SKILLS SECTION (INLINE SVG SKILL MAP)
+         ====================================================================== -->
+    <section id="skills" class="section section--panel" aria-labelledby="skills-heading">
+      <div class="container">
+        <h2 id="skills-heading" class="section-heading">Skills</h2>
+        <p class="skills-intro">
+          The way I think, lead and communicate, and how these skills connect.
+        </p>
+
+        <div class="skill-map-wrap">
+          <svg
+            class="skill-map"
+            viewBox="0 0 460 330"
+            role="img"
+            aria-label="Skill map connecting Lakshay at the center to Problem Solving, Leadership and Teamwork, Public Speaking, and Theatre"
+          >
+            <!-- Connector lines from center (230, 165) to nodes -->
+            <line class="skill-connector" x1="230" y1="165" x2="105" y2="75" />
+            <line class="skill-connector" x1="230" y1="165" x2="355" y2="75" />
+            <line class="skill-connector" x1="230" y1="165" x2="105" y2="255" />
+            <line class="skill-connector" x1="230" y1="165" x2="355" y2="255" />
+
+            <!-- Animated dashed connections & mono captions -->
+            <line class="skill-dashed" x1="176" y1="75" x2="272" y2="75" />
+            <text class="skill-caption" x="224" y="61" text-anchor="middle">think and lead</text>
+
+            <line class="skill-dashed" x1="176" y1="255" x2="284" y2="255" />
+            <text class="skill-caption" x="230" y="280" text-anchor="middle">communicate</text>
+
+            <!-- Top-left node: Problem Solving -->
+            <g class="skill-node">
+              <rect class="skill-node-rect" x="22" y="51" width="154" height="48" rx="8" />
+              <text class="skill-node-text" x="99" y="80" text-anchor="middle">Problem Solving</text>
+            </g>
+
+            <!-- Top-right node: Leadership / Teamwork -->
+            <g class="skill-node">
+              <rect class="skill-node-rect" x="272" y="51" width="174" height="48" rx="8" />
+              <text class="skill-node-text" x="359" y="80" text-anchor="middle">Leadership / Teamwork</text>
+            </g>
+
+            <!-- Bottom-left node: Public Speaking -->
+            <g class="skill-node">
+              <rect class="skill-node-rect" x="22" y="231" width="154" height="48" rx="8" />
+              <text class="skill-node-text" x="99" y="260" text-anchor="middle">Public Speaking</text>
+            </g>
+
+            <!-- Bottom-right node: Theatre -->
+            <g class="skill-node">
+              <rect class="skill-node-rect" x="284" y="231" width="154" height="48" rx="8" />
+              <text class="skill-node-text" x="361" y="260" text-anchor="middle">Theatre</text>
+            </g>
+
+            <!-- Center node: Lakshay -->
+            <circle class="skill-center-circle" cx="230" cy="165" r="38" />
+            <text class="skill-center-text" x="230" y="170" text-anchor="middle">Lakshay</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. PROJECT SECTION (MEDVAULT)
+         ====================================================================== -->
+    <section id="project" class="section" aria-labelledby="project-heading">
+      <div class="container">
+        <div class="section-heading-row">
+          <h2 id="project-heading" class="section-heading">Project</h2>
+          <span class="pill-tag">MedVault</span>
+        </div>
+
+        <p class="project-tagline">Your Health. Your Records. Your Control.</p>
+
+        <div class="project-story">
+          <p>
+            Imagine visiting a new hospital and the doctor asking you about your previous
+            medical history. You have to search through old files, prescriptions, blood
+            reports and different hospital records.
+          </p>
+          <p class="project-question">
+            What if all your medical records were available in one place?
+          </p>
+          <p>
+            That's exactly what MedVault aims to solve. It's a digital healthcare platform
+            where every patient gets a unique Medical ID connected to their medical records.
+          </p>
+        </div>
+
+        <!-- Before / After Comparison (HTML & CSS only) -->
+        <div class="medvault-compare" aria-label="Comparison before and after MedVault">
+          <div class="compare-panel">
+            <p class="compare-title">Without MedVault</p>
+            <div class="scattered-chips">
+              <span class="chip-messy">Old files</span>
+              <span class="chip-messy">Prescriptions</span>
+              <span class="chip-messy">Blood reports</span>
+              <span class="chip-messy">Hospital records</span>
+            </div>
+          </div>
+
+          <div class="compare-arrow" aria-hidden="true">
+            <span>&rarr;</span>
+          </div>
+
+          <div class="compare-panel compare-panel--after">
+            <p class="compare-title">With MedVault</p>
+            <div class="medical-id-card">
+              <div class="medical-id-header">
+                <span class="medical-id-label">Medical ID</span>
+                <span class="medical-id-code">MV-••••-••••</span>
+              </div>
+              <ul class="medical-id-list">
+                <li>Old files</li>
+                <li>Prescriptions</li>
+                <li>Blood reports</li>
+                <li>Hospital records</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-cta">
+          <a
+            href="https://medvault-rho.vercel.app/"
+            target="_blank"
+            rel="noopener"
+            class="btn btn--primary"
+          >
+            Visit MedVault (opens in new tab)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. HOBBIES SECTION
+         ====================================================================== -->
+    <section id="hobbies" class="section section--panel" aria-labelledby="hobbies-heading">
+      <div class="container">
+        <h2 id="hobbies-heading" class="section-heading">Hobbies</h2>
+
+        <div class="hobbies-grid">
+          <div class="hobby-card">
+            <span class="hobby-emoji" aria-hidden="true">🧭</span>
+            <span class="hobby-label">Exploring new things</span>
+          </div>
+          <div class="hobby-card">
+            <span class="hobby-emoji" aria-hidden="true">🍜</span>
+            <span class="hobby-label">Foodie</span>
+          </div>
+          <div class="hobby-card">
+            <span class="hobby-emoji" aria-hidden="true">🎬</span>
+            <span class="hobby-label">Binge-watching</span>
+          </div>
+          <div class="hobby-card">
+            <span class="hobby-emoji" aria-hidden="true">✈️</span>
+            <span class="hobby-label">Travelling</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. CONTACT SECTION
+         ====================================================================== -->
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <div class="container">
+        <h2 id="contact-heading" class="section-heading">Contact</h2>
+        <p class="contact-lead">
+          Want to work together or just talk about ideas? Send me a message.
+        </p>
+
+        <div class="btn-group">
+          <a href="mailto:lakshayaggarwal072@gmail.com" class="btn btn--primary">Email</a>
+          <a
+            href="https://www.linkedin.com/in/lakshay-aggarwal-5346893b9?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+            target="_blank"
+            rel="noopener"
+            class="btn btn--outline"
+          >
+            LinkedIn
+          </a>
+          <a
+            href="https://github.com/lakshay0208"
+            target="_blank"
+            rel="noopener"
+            class="btn btn--outline"
+          >
+            GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       8. FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-text">&copy; 2026 Lakshay Aggarwal</p>
+    </div>
+  </footer>
+
+</body>
+</html>
